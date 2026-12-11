@@ -25,6 +25,12 @@ class Developer : Employee
     {
         ProgrammingLanguage = programmingLanguage;
     }
+    public void DisplayDeveloperInfo()
+    {
+        base.DisplayInfo(); // base can call derived class's methods. And it is used to call derived class's constructor
+        Console.WriteLine($"Language: {ProgrammingLanguage}");
+
+    }
 }
 
 namespace MyApplication
@@ -35,8 +41,6 @@ namespace MyApplication
         {
             var developer = new Developer("Ali", 5000m, 101, "C#");
             developer.DisplayInfo();
-            System.Console.WriteLine($"Language: {developer.ProgrammingLanguage}");
-            
         }
     }
 }
